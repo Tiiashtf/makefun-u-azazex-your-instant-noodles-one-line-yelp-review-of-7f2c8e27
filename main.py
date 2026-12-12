@@ -14,6 +14,8 @@ def validate(review: str) -> str:
     review = " ".join(review.split())
     assert 1 <= len(review) <= 199, len(review)
     assert review.strip(), "review must not be only whitespace"
+    assert "\n" not in review, "review must stay on one line"
+    assert review.startswith("★"), "review must open with its star rating"
     return review
 
 
